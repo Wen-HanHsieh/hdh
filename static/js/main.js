@@ -3,9 +3,7 @@
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const root = document.documentElement;
-  const SPEED = 2, HOLD_MS = 2200;
+  const SPEED = 2;
 
   /* ---------------- data (paper, Tables I–III) ---------------- */
   const SIM = [
@@ -38,122 +36,129 @@
     },
   };
 
-  /* ---------------- progress bar ---------------- */
-  const prog = $("#progress");
-  const onScroll = () => { if (prog) prog.style.width = (root.scrollTop / Math.max(1, root.scrollHeight - root.clientHeight) * 100).toFixed(2) + "%"; };
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  const mmss = (seconds) => {
+    const time = Math.max(0, Math.floor(seconds));
+    return String(Math.floor(time / 60)).padStart(2, "0") + ":" + String(time % 60).padStart(2, "0");
+  };
 
-  /* ---------------- reveal + count-up ---------------- */
-  const rio = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
-  $$(".reveal").forEach(el => rio.observe(el));
-  const fmt = (v, d) => d ? v.toFixed(d) : Math.round(v).toString();
-  const cio = new IntersectionObserver((es) => {
-    es.forEach(e => {
-      if (!e.isIntersecting) return;
-      const el = e.target, to = parseFloat(el.dataset.count), d = +(el.dataset.dec || 0); cio.unobserve(el);
-      if (reduced) { el.textContent = fmt(to, d); return; }
-      const t0 = performance.now(), dur = 1200;
-      const step = (t) => { const k = Math.min(1, (t - t0) / dur), e2 = 1 - Math.pow(1 - k, 3); el.textContent = fmt(to * e2, d); if (k < 1) requestAnimationFrame(step); };
-      requestAnimationFrame(step);
-    });
-  }, { threshold: 0.4 });
-  $$("[data-count]").forEach(el => cio.observe(el));
-
-  const mmss = (sec) => { sec = Math.max(0, Math.floor(sec)); return String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0"); };
-
-  /* ---------------- hero playlist ---------------- */
+  /* Featured episodes */
   const screen = $("#heroVideo");
-  if (screen) {
-    const list = JSON.parse($("#heroPlaylist").textContent);
-    const listEl = $("#heroList"), label = $("#heroLabel"), idx = $("#heroIdx"), rt = $(".rt", screen.parentElement);
-    let i = 0;
-    list.forEach((c, k) => { const b = document.createElement("button"); b.textContent = c.short; b.addEventListener("click", () => play(k)); listEl.appendChild(b); });
-    function play(k) {
-      i = k % list.length; const c = list[i];
-      screen.src = c.src; screen.poster = c.poster || ""; screen.play().catch(() => {});
-      label.textContent = c.name; idx.textContent = `${String(i + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")}`;
-      $$("button", listEl).forEach((b, j) => b.classList.toggle("active", j === i));
+  const clips = JSON.parse($("#heroPlaylist").textContent);
+  const clipList = $("#heroList");
+  const clock = $("#heroClock");
+  const clipButtons = clips.map((clip, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = clip.short;
+    button.addEventListener("click", () => selectClip(index, true));
+    clipList.appendChild(button);
+    return button;
+  });
+
+  function selectClip(index, play = false) {
+    const clip = clips[index];
+    if (screen.getAttribute("src") !== clip.src) {
+      screen.poster = clip.poster;
+      screen.src = clip.src;
+      clock.textContent = "00:00";
     }
-    screen.addEventListener("ended", () => play(i + 1));
-    screen.addEventListener("error", () => play(i + 1));
-    screen.addEventListener("timeupdate", () => { rt.textContent = mmss(screen.currentTime * SPEED); });
-    play(0);
+    $("#heroLabel").textContent = clip.name;
+    $("#heroIdx").textContent = String(index + 1).padStart(2, "0") + " / " + String(clips.length).padStart(2, "0");
+    screen.setAttribute("aria-label", "HDH demonstration: " + clip.name);
+    clipButtons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+    if (play) screen.play().catch(() => {});
   }
+  screen.addEventListener("timeupdate", () => { clock.textContent = mmss(screen.currentTime * SPEED); });
+  selectClip(0);
 
-  /* ---------------- real-robot panes ---------------- */
+  /* Real-robot comparisons */
   const panesEl = $("#realPanes");
-  const dots = (n) => Array.from({ length: 50 }, (_, k) => `<i${k < n ? ' class="on"' : ""}></i>`).join("");
-  const panel = (win, eps) => `
+  const panel = (isHDH, episodes, task) => `
     <div class="vcol">
-      <div class="vpanel${win ? " win" : ""}">
-        <div class="meta"><span class="chip">${win ? "HDH" : "Baseline"}</span><span class="chip res"></span></div>
-        <div class="clock"><span class="t">00:00</span><small>real time</small></div>
-        <video muted playsinline preload="none"></video>
-        <div class="stamp"><small>Episode result</small><span class="val"></span></div>
-        <div class="prog"><i></i></div>
-        <div class="foot"><div><div class="who">${win ? "HDH (ours)" : "Baseline"}</div><div class="model">π0.5-DROID · ${win ? "K = 2, verifier" : "K = 1"}</div></div><span class="speed">${SPEED}×</span></div>
+      <div class="vhead">
+        <div><h3>${isHDH ? "HDH" : "Baseline"}</h3><p>π0.5-DROID · K = ${isHDH ? "2" : "1"}</p></div>
+        <span class="episode-result"></span>
       </div>
-      <div class="eps">${eps.map(([lab, file, ok], k) => `<button class="${ok ? "ok" : "bad"}${k ? "" : " active"}" data-file="${file}" data-ok="${ok}">${lab}</button>`).join("")}</div>
-    </div>`;
-  if (panesEl) {
-    panesEl.innerHTML = Object.entries(REAL).map(([key, t], i) => `
-      <div data-pane="${key}"${i ? " hidden" : ""}>
-        <div class="versus">${panel(true, t.hdhEps)}<div class="vs-badge">VS</div>${panel(false, t.baseEps)}</div>
-        <div class="ladder">
-          <div class="lrow win"><div class="who">HDH · ${t.hdh}/50</div><div class="dots">${dots(t.hdh)}</div><div class="pct">${t.hdh * 2}%</div></div>
-          <div class="lrow"><div class="who">Baseline · ${t.base}/50</div><div class="dots">${dots(t.base)}</div><div class="pct">${t.base * 2}%</div></div>
+      <video aria-label="${isHDH ? "HDH" : "Baseline"}: ${task}" controls muted playsinline preload="none"></video>
+      <div class="episode-controls">
+        <span class="clock"><span class="t">00:00</span> real time</span>
+        <div class="eps" role="group" aria-label="${isHDH ? "HDH" : "Baseline"} episodes">
+          ${episodes.map(([label, file, success]) => `<button type="button" data-file="${file}" data-ok="${success}">${label}</button>`).join("")}
         </div>
-        <p class="vdesc">${t.desc}</p>
-      </div>`).join("");
+      </div>
+    </div>`;
+  const trialRow = (name, count, winner = false) => `
+    <div class="lrow${winner ? " win" : ""}">
+      <span class="who">${name} · ${count}/50</span>
+      <span class="trial-track" aria-hidden="true"><i style="--success:${count * 2}%"></i></span>
+      <span class="pct">${count * 2}%</span>
+    </div>`;
+  panesEl.innerHTML = Object.entries(REAL).map(([key, task], index) => `
+    <div id="pane-${key}" data-pane="${key}" role="tabpanel" aria-labelledby="tab-${key}"${index ? " hidden" : ""}>
+      <div class="ladder">${trialRow("HDH", task.hdh, true)}${trialRow("Baseline", task.base)}</div>
+      <div class="versus">${panel(true, task.hdhEps, task.name)}${panel(false, task.baseEps, task.name)}</div>
+      <p class="vdesc">${task.desc}</p>
+    </div>`).join("");
 
-    $$(".vcol", panesEl).forEach(col => {
-      const p = $(".vpanel", col), v = $("video", p), t = $(".clock .t", p), bar = $(".prog i", p), pr = $(".prog", p);
-      const stamp = $(".stamp", p), res = $(".chip.res", p);
-      let holding = false, timer = null;
-      const load = (btn, autoplay) => {
-        $$(".eps button", col).forEach(b => b.classList.toggle("active", b === btn));
-        const ok = btn.dataset.ok === "1";
-        res.textContent = ok ? "success" : "failure"; res.className = "chip res " + (ok ? "ok" : "bad");
-        $(".val", stamp).textContent = ok ? "Success" : "Failure"; stamp.className = "stamp " + (ok ? "ok" : "bad");
-        clearTimeout(timer); holding = false;
-        v.dataset.src = V + btn.dataset.file + ".mp4"; v.poster = V + btn.dataset.file + ".jpg";
-        if (autoplay) { v.src = v.dataset.src; v.load(); v.play().catch(() => {}); } else v.removeAttribute("src");
-        bar.style.width = "0"; t.textContent = "00:00";
-      };
-      $$(".eps button", col).forEach(b => b.addEventListener("click", () => load(b, true)));
-      load($(".eps button", col), false);
-      v.addEventListener("timeupdate", () => { if (!v.duration) return; t.textContent = mmss(v.currentTime * SPEED); bar.style.width = (v.currentTime / v.duration * 100).toFixed(2) + "%"; });
-      v.addEventListener("ended", () => {
-        if (holding) return; holding = true; bar.style.width = "100%"; stamp.classList.add("show");
-        timer = setTimeout(() => { stamp.classList.remove("show"); holding = false; v.currentTime = 0; if (!p.closest("[data-pane]").hidden) v.play().catch(() => {}); }, reduced ? 1200 : HOLD_MS);
-      });
-      v.addEventListener("play", () => { if (!holding) stamp.classList.remove("show"); p.classList.remove("paused"); });
-      v.addEventListener("pause", () => { if (v._auto) { v._auto = false; return; } if (!v.ended && !holding) p.classList.add("paused"); });
-      v.addEventListener("click", () => { if (holding) return; v.paused ? v.play().catch(() => {}) : v.pause(); });
-      pr.addEventListener("click", (e) => { if (!v.duration) return; const r = pr.getBoundingClientRect(); v.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * v.duration; if (!holding) v.play().catch(() => {}); });
+  $$(".vcol", panesEl).forEach((column) => {
+    const video = $("video", column);
+    const time = $(".clock .t", column);
+    const outcome = $(".episode-result", column);
+    const buttons = $$(".eps button", column);
+    const loadEpisode = (button, play = false) => {
+      buttons.forEach((candidate) => candidate.setAttribute("aria-pressed", String(candidate === button)));
+      const success = button.dataset.ok === "1";
+      outcome.textContent = success ? "Success" : "Failure";
+      outcome.classList.toggle("failure", !success);
+      const file = V + button.dataset.file;
+      video.dataset.src = file + ".mp4";
+      video.poster = file + ".jpg";
+      time.textContent = "00:00";
+      if (play) {
+        video.src = video.dataset.src;
+        video.play().catch(() => {});
+      }
+    };
+    buttons.forEach((button) => button.addEventListener("click", () => loadEpisode(button, true)));
+    video.addEventListener("timeupdate", () => { time.textContent = mmss(video.currentTime * SPEED); });
+    loadEpisode(buttons[0]);
+  });
+
+  const tabs = $$(".tab[data-task]");
+  const panes = $$("[data-pane]", panesEl);
+  function selectTask(selected) {
+    tabs.forEach((tab) => {
+      const active = tab === selected;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+    });
+    panes.forEach((pane) => {
+      pane.hidden = pane.dataset.pane !== selected.dataset.task;
+      if (pane.hidden) $$("video", pane).forEach((video) => video.pause());
     });
   }
-
-  /* ---------------- lazy videos (play only while visible) ---------------- */
-  const vio = new IntersectionObserver((es) => {
-    es.forEach(e => {
-      const v = e.target;
-      if (v.closest("[data-pane]") && v.closest("[data-pane]").hidden) return;
-      if (e.isIntersecting) { if (!v.getAttribute("src") && v.dataset.src) { v.src = v.dataset.src; v.load(); } v.play().catch(() => {}); }
-      else if (v.getAttribute("src") && !v.paused) { v._auto = true; v.pause(); }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => selectTask(tab));
+    tab.addEventListener("keydown", (event) => {
+      const destinations = { ArrowLeft: index + tabs.length - 1, ArrowRight: index + 1, Home: 0, End: tabs.length - 1 };
+      if (!(event.key in destinations)) return;
+      event.preventDefault();
+      const target = tabs[destinations[event.key] % tabs.length];
+      selectTask(target);
+      target.focus();
     });
-  }, { rootMargin: "240px 0px" });
-  $$("video[data-src]").forEach(v => vio.observe(v));
+  });
 
-  /* ---------------- real-robot tabs ---------------- */
-  const tabs = $$(".tab[data-task]"), panes = $$("[data-pane]");
-  tabs.forEach(tb => tb.addEventListener("click", () => {
-    tabs.forEach(x => x.classList.toggle("active", x === tb));
-    panes.forEach(p => {
-      const on = p.dataset.pane === tb.dataset.task; p.hidden = !on;
-      $$("video", p).forEach(v => { if (on) { if (!v.getAttribute("src")) { v.src = v.dataset.src; v.load(); } v.currentTime = 0; v.play().catch(() => {}); } else { v._auto = true; v.pause(); } });
+  /* Load a clip when its player approaches the viewport. */
+  const videoObserver = new IntersectionObserver((entries) => {
+    entries.forEach(({ target: video, isIntersecting }) => {
+      if (isIntersecting && !video.getAttribute("src")) video.src = video.dataset.src;
+      if (!isIntersecting) video.pause();
     });
-  }));
+  }, { rootMargin: "180px 0px" });
+  $$("video[data-src]").forEach((video) => videoObserver.observe(video));
+  videoObserver.observe(screen);
 
   /* ---------------- tooltip ---------------- */
   const tip = document.createElement("div"); tip.className = "tip"; document.body.appendChild(tip);
@@ -186,8 +191,17 @@
       const [dx, dy, anchor] = place[s.n];
       el("text", { x: X(s.p50) + dx, y: Y(s.avg) + dy, "text-anchor": anchor, class: "lab" + (s.n === "HDH" ? " ours" : "") }).textContent = s.n === "HDH" ? "HDH (ours)" : s.n;
       const over = ((s.p50 / 681 - 1) * 100);
-      c.addEventListener("mousemove", ev => showTip(`<div class="k">${s.n.toUpperCase()}</div><div class="v">${s.avg.toFixed(1)}% avg success</div><div class="k">p50 ${s.p50.toLocaleString()} ms · p95 ${s.p95.toLocaleString()} ms${s.n === "Baseline" ? "" : ` · ${over >= 0 ? "+" : ""}${over.toFixed(1)}%`}</div>`, ev.clientX, ev.clientY));
+      const description = `${s.n}, ${s.avg.toFixed(1)}% average success, ${s.p50.toLocaleString()} ms median latency`;
+      const detail = `<div class="k">${s.n.toUpperCase()}</div><div class="v">${s.avg.toFixed(1)}% avg success</div><div class="k">p50 ${s.p50.toLocaleString()} ms · p95 ${s.p95.toLocaleString()} ms${s.n === "Baseline" ? "" : ` · ${over >= 0 ? "+" : ""}${over.toFixed(1)}%`}</div>`;
+      c.setAttribute("tabindex", "0");
+      c.setAttribute("aria-label", description);
+      c.addEventListener("mousemove", ev => showTip(detail, ev.clientX, ev.clientY));
       c.addEventListener("mouseleave", hideTip);
+      c.addEventListener("focus", () => {
+        const rect = c.getBoundingClientRect();
+        showTip(detail, rect.x + rect.width / 2, rect.y);
+      });
+      c.addEventListener("blur", hideTip);
     });
   }
   if (svg) {
@@ -195,48 +209,53 @@
     let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawTradeoff, 150); });
   }
 
-  /* ---------------- average-success bars ---------------- */
+  /* Average success */
   const bars = $("#bars");
   if (bars) {
     const lo = 70, hi = 85;
-    bars.innerHTML = SIM.map(s => `<div class="brow ${s.k}${s.n === "HDH" ? " best" : ""}"><span class="n">${s.n === "HDH" ? "HDH (ours)" : s.n}</span><span class="track"><i data-w="${((s.avg - lo) / (hi - lo) * 100).toFixed(1)}"></i></span><span class="v">${s.avg.toFixed(1)}</span></div>`).join("");
-    const bio = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { $$("i", bars).forEach(i => i.style.width = i.dataset.w + "%"); bio.disconnect(); } }), { threshold: 0.3 });
-    bio.observe(bars);
+    bars.innerHTML = SIM.map((entry) => {
+      const isHDH = entry.n === "HDH";
+      const width = ((entry.avg - lo) / (hi - lo) * 100).toFixed(1);
+      return `<div class="brow ${entry.k}${isHDH ? " best" : ""}"><span class="n">${isHDH ? "HDH (ours)" : entry.n}</span><span class="track" aria-hidden="true"><i style="width:${width}%"></i></span><span class="v">${entry.avg.toFixed(1)}</span></div>`;
+    }).join("");
   }
 
-  /* ---------------- nav: floating on hero, active link, hamburger ---------------- */
-  const nav = $(".nav"), hero = $(".hero");
-  if (nav && hero && "IntersectionObserver" in window) {
-    nav.classList.add("nav-on-hero");
-    new IntersectionObserver((es) => es.forEach(e => nav.classList.toggle("nav-on-hero", e.isIntersecting)), { threshold: 0, rootMargin: "-80px 0px 0px 0px" }).observe(hero);
-  }
-  const navLinks = $$(".nav-links a[href^='#']"), secs = navLinks.map(a => $(a.getAttribute("href"))).filter(Boolean);
-  if (secs.length && "IntersectionObserver" in window) {
-    const nio = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-35% 0px -55% 0px", threshold: 0 });
-    secs.forEach(s => nio.observe(s));
-  }
+  /* Navigation */
   const navToggle = $("#navToggle"), navList = $("#navLinks");
   if (navToggle && navList) {
     navToggle.addEventListener("click", () => { const open = navList.classList.toggle("is-open"); navToggle.setAttribute("aria-expanded", open ? "true" : "false"); });
     $$("a", navList).forEach(a => a.addEventListener("click", () => { navList.classList.remove("is-open"); navToggle.setAttribute("aria-expanded", "false"); }));
   }
 
-  /* ---------------- lightbox ---------------- */
-  const figs = $$(".figure img");
-  if (figs.length) {
-    const lb = document.createElement("div"); lb.className = "lightbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true");
-    lb.innerHTML = '<img alt=""><button class="x" aria-label="Close">×</button>'; document.body.appendChild(lb);
-    const lbImg = $("img", lb);
-    const close = () => { lb.classList.remove("open"); document.body.style.overflow = ""; };
-    figs.forEach(img => img.closest(".figure").addEventListener("click", () => { lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt; lb.classList.add("open"); document.body.style.overflow = "hidden"; }));
-    lb.addEventListener("click", close);
-    addEventListener("keydown", (e) => { if (e.key === "Escape" && lb.classList.contains("open")) close(); });
-  }
+  /* Figure viewer */
+  const viewer = $("#figureViewer");
+  const enlarged = $("img", viewer);
+  $$(".figure").forEach((button) => button.addEventListener("click", () => {
+    const image = $("img", button);
+    enlarged.src = image.currentSrc || image.src;
+    enlarged.alt = image.alt;
+    viewer.showModal();
+  }));
+  $(".close-figure", viewer).addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", (event) => { if (event.target === viewer) viewer.close(); });
 
-  /* ---------------- bibtex copy ---------------- */
-  const copyBtn = $("#copyBib");
-  if (copyBtn) copyBtn.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText($("#bibText").textContent.trim()); copyBtn.textContent = "COPIED ✓"; } catch { copyBtn.textContent = "SELECT & COPY"; }
-    setTimeout(() => (copyBtn.textContent = "COPY"), 1800);
+  /* BibTeX */
+  const copy = $("#copyBib");
+  const citation = $("#bibText");
+  let copyTimer;
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(citation.textContent.trim());
+      copy.textContent = "Copied";
+    } catch {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(citation);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copy.textContent = "Text selected";
+    }
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { copy.textContent = "Copy BibTeX"; }, 1800);
   });
 })();

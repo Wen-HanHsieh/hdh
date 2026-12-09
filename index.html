@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,234 +10,232 @@
   <meta property="og:image" content="https://wen-hanhsieh.github.io/hdh/static/images/teaser.webp">
   <meta property="og:url" content="https://wen-hanhsieh.github.io/hdh/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#050b1a">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231e3a8a'/%3E%3Cstop offset='.6' stop-color='%235c9dff'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f5f2e9">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23244235'/%3E%3Cpath d='M9 7v18M23 7v18M9 16h14' fill='none' stroke='%23f5f2e9' stroke-width='2.5'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/css/style.css?v=5">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css?v=6">
 </head>
 <body>
-<div id="progress"></div>
-
-<nav class="nav">
+<a class="skip-link" href="#content">Skip to content</a>
+<nav class="nav" aria-label="Project">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="mark">✓</span>HDH</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    <a class="brand" href="#top" aria-label="HDH, back to top">HDH</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <div class="nav-links" id="navLinks">
       <a href="#overview">Overview</a>
-      <a href="#real">Real Robot</a>
       <a href="#method">Method</a>
+      <a href="#real">Real robot</a>
       <a href="#simulation">Simulation</a>
-      <a href="#bibtex">BibTeX</a>
-      <a class="cta" href="https://github.com/Wen-HanHsieh/hdh_real" target="_blank" rel="noopener">Code ↗</a>
+      <a href="#bibtex">Citation</a>
     </div>
+    <a class="nav-paper" href="https://arxiv.org/abs/2611.14834">arXiv ↗</a>
   </div>
 </nav>
 
-<!-- ================= HERO ================= -->
+<main id="content" tabindex="-1">
 <header class="hero" id="top">
-  <div class="hero-bg" aria-hidden="true">
-    <video src="static/videos/hero_bg.mp4" autoplay muted loop playsinline preload="auto"></video>
-  </div>
   <div class="wrap">
-    <div class="hero-grid">
+    <p class="paper-id">arXiv preprint · 2026</p>
+    <div class="masthead">
+      <h1 class="title">Learning Low-Latency <em>Action Verification</em><span class="subtitle">for Frozen Vision-Language-Action Models</span></h1>
+      <aside class="headline-result" aria-label="Main result">
+        <p class="result-number">+22.6<span> pp</span></p>
+        <p>Real-world success<br><strong>44.7% → 67.3%</strong></p>
+      </aside>
+    </div>
+    <div class="paper-meta">
       <div>
-        <h1 class="title">Learning <span class="nw">Low-Latency</span><br><span class="grad">Action Verification</span></h1>
-        <div class="subtitle">for Frozen Vision-Language-Action Models</div>
-        <p class="tagline">A tiny verifier, trained on the policy's own successes and failures, picks the better of two sampled actions. <b>No VLA fine-tuning.</b></p>
-
-        <div class="authors">
+        <p class="authors">
           <span>Wen-Han Hsieh<sup>1,*</sup></span>,
           <span>Ken Jiankun Zheng<sup>1,*</sup></span>,
           <span>Chia-Chien Chen<sup>2,*</sup></span>,
           <span>David M. Chan<sup>1</sup></span>,
           <span>Trevor Darrell<sup>1</sup></span>
-        </div>
-        <div class="affil">
-          <sup>1</sup>UC Berkeley &nbsp;·&nbsp; <sup>2</sup>National Tsing Hua University<br>
-          <sup>*</sup> Equal contribution.
-        </div>
-
-        <div class="actions">
-          <a class="btn" href="https://arxiv.org/abs/2611.14834" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>
-            Paper <span class="sub">arXiv</span>
-          </a>
-          <a class="btn primary" href="https://github.com/Wen-HanHsieh/hdh_real" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
-            Code · Real Robot
-          </a>
-          <a class="btn" href="https://github.com/Wen-HanHsieh/hdh_sim" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
-            Code · Simulation
-          </a>
-          <a class="btn" href="#bibtex">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l5 5v13H6z"/><path d="M9 13h6M9 17h6"/></svg>
-            BibTeX
-          </a>
-        </div>
+        </p>
+        <p class="affil"><sup>1</sup> UC Berkeley · <sup>2</sup> National Tsing Hua University · <sup>*</sup> Equal contribution</p>
       </div>
-
-      <div class="player">
-        <div class="screen">
-          <video id="heroVideo" muted playsinline autoplay preload="auto"></video>
-          <div class="who-tag">HDH (ours) · π0.5-DROID</div>
-          <div class="idx" id="heroIdx">01 / 06</div>
-          <div class="lbl"><b id="heroLabel">Plushie onto plate</b><span>Franka · 2× · <em class="rt">00:00</em> real time</span></div>
-        </div>
-        <div class="list" id="heroList"></div>
-        <script id="heroPlaylist" type="application/json">[
-          {"short":"plate · 1","name":"Plushie onto plate","src":"static/videos/real/hdh_plate_success_1.mp4","poster":"static/videos/real/hdh_plate_success_1.jpg"},
-          {"short":"drawer · 1","name":"Cube out of drawer; close drawer","src":"static/videos/real/hdh_drawer_success_1.mp4","poster":"static/videos/real/hdh_drawer_success_1.jpg"},
-          {"short":"closet · 1","name":"Strawberry into closet; close door","src":"static/videos/real/hdh_closet_success_1.mp4","poster":"static/videos/real/hdh_closet_success_1.jpg"},
-          {"short":"plate · 2","name":"Plushie onto plate","src":"static/videos/real/hdh_plate_success_2.mp4","poster":"static/videos/real/hdh_plate_success_2.jpg"},
-          {"short":"drawer · 2","name":"Cube out of drawer; close drawer","src":"static/videos/real/hdh_drawer_success_2.mp4","poster":"static/videos/real/hdh_drawer_success_2.jpg"},
-          {"short":"closet · 2","name":"Strawberry into closet; close door","src":"static/videos/real/hdh_closet_success_2.mp4","poster":"static/videos/real/hdh_closet_success_2.jpg"}
-        ]</script>
+      <div class="actions">
+        <a class="btn primary" href="https://arxiv.org/abs/2611.14834">Read paper ↗</a>
+        <a class="btn" href="https://github.com/Wen-HanHsieh/hdh_real">Real robot code</a>
+        <a class="btn" href="https://github.com/Wen-HanHsieh/hdh_sim">Simulation code</a>
       </div>
     </div>
 
-    <div class="stats">
-      <div class="stat hi"><div class="v"><span data-count="67.3" data-dec="1">0</span><small>%</small></div><div class="l">real-world success, from 44.7%</div></div>
-      <div class="stat"><div class="v"><span data-count="82.3" data-dec="1">0</span><small>%</small></div><div class="l">LIBERO-10 success, from 78.8%</div></div>
-      <div class="stat"><div class="v">+<span data-count="5.4" data-dec="1">0</span><small>%</small></div><div class="l">median latency overhead</div></div>
-      <div class="stat"><div class="v"><span data-count="10.3" data-dec="1">0</span><small>×</small></div><div class="l">faster than a GPT-6 verifier</div></div>
+    <div class="player">
+      <video id="heroVideo" controls muted playsinline preload="none" src="static/videos/real/hdh_plate_success_1.mp4" poster="static/videos/real/hdh_plate_success_1.jpg" aria-label="HDH demonstration: Plushie onto plate"></video>
+      <div class="demo-panel">
+        <div>
+          <p class="eyebrow">Real robot demos</p>
+          <h2 id="heroLabel" aria-live="polite">Plushie onto plate</h2>
+          <p class="demo-model">Franka Panda · π0.5-DROID · 2× speed</p>
+        </div>
+        <div>
+          <div class="clip-select" id="heroList" role="group" aria-label="Choose a demo"></div>
+          <p class="demo-counter"><span id="heroIdx">01 / 06</span><span><span id="heroClock">00:00</span> real time</span></p>
+        </div>
+      </div>
+      <script id="heroPlaylist" type="application/json">[
+        {"short":"Plate 1","name":"Plushie onto plate","src":"static/videos/real/hdh_plate_success_1.mp4","poster":"static/videos/real/hdh_plate_success_1.jpg"},
+        {"short":"Plate 2","name":"Plushie onto plate","src":"static/videos/real/hdh_plate_success_2.mp4","poster":"static/videos/real/hdh_plate_success_2.jpg"},
+        {"short":"Drawer 1","name":"Cube out of drawer, then close it","src":"static/videos/real/hdh_drawer_success_1.mp4","poster":"static/videos/real/hdh_drawer_success_1.jpg"},
+        {"short":"Drawer 2","name":"Cube out of drawer, then close it","src":"static/videos/real/hdh_drawer_success_2.mp4","poster":"static/videos/real/hdh_drawer_success_2.jpg"},
+        {"short":"Closet 1","name":"Strawberry into closet, then close it","src":"static/videos/real/hdh_closet_success_1.mp4","poster":"static/videos/real/hdh_closet_success_1.jpg"},
+        {"short":"Closet 2","name":"Strawberry into closet, then close it","src":"static/videos/real/hdh_closet_success_2.mp4","poster":"static/videos/real/hdh_closet_success_2.jpg"}
+      ]</script>
     </div>
+
+    <dl class="stats">
+      <div><dt>LIBERO-10 success</dt><dd>82.3% <small>from 78.8%</small></dd></div>
+      <div><dt>Median latency overhead</dt><dd>+5.4%</dd></div>
+      <div><dt>Speed vs. a GPT-6 verifier</dt><dd>10.3× <small>faster</small></dd></div>
+    </dl>
   </div>
 </header>
 
-<!-- ================= OVERVIEW ================= -->
 <section id="overview">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow">Overview</div>
-      <h2 class="h2">Let the policy's own rollouts decide which action to execute.</h2>
-      <p class="lede">A <b>compact verifier</b>, trained on the outcomes of the frozen policy's own rollouts, chooses between two sampled action chunks at every query.</p>
-      <details class="more abstract">
-        <summary>Read the abstract</summary>
-        <p>Vision-language-action (VLA) models have made significant progress in general-purpose robotic manipulation. However, sampled action sequences can be ineffective, while evaluating alternatives with computationally expensive verifiers adds latency at each policy query. In this work, we propose HDH, a lightweight framework that uses hindsight from a frozen VLA's own deployments to improve action verification. The framework has three stages. First, we deploy the policy and collect its autonomous rollouts. We then train a compact action verifier to assign each action chunk a predicted task-success score. Finally, the frozen VLA generates action candidates, and the verifier selects the candidate with the highest score for execution. Across four LIBERO-10 tasks, HDH achieves an average success rate of 82.3% and on three real-world manipulation tasks, HDH improves average success over the baseline policy by 22.6%.</p>
-      </details>
-    </div>
+  <div class="wrap section-layout">
+    <p class="section-label">Overview</p>
+    <div class="section-body">
+      <div class="sec-head">
+        <h2 class="h2">Let the policy's own rollouts decide which action to execute.</h2>
+        <p class="lede">A <b>compact verifier</b>, trained on the outcomes of the frozen policy's own rollouts, chooses between two sampled action chunks at every query.</p>
+        <details class="more abstract">
+          <summary>Read the abstract</summary>
+          <p>Vision-language-action (VLA) models have made significant progress in general-purpose robotic manipulation. However, sampled action sequences can be ineffective, while evaluating alternatives with computationally expensive verifiers adds latency at each policy query. In this work, we propose HDH, a lightweight framework that uses hindsight from a frozen VLA's own deployments to improve action verification. The framework has three stages. First, we deploy the policy and collect its autonomous rollouts. We then train a compact action verifier to assign each action chunk a predicted task-success score. Finally, the frozen VLA generates action candidates, and the verifier selects the candidate with the highest score for execution. Across four LIBERO-10 tasks, HDH achieves an average success rate of 82.3% and on three real-world manipulation tasks, HDH improves average success over the baseline policy by 22.6%.</p>
+        </details>
+      </div>
 
-    <div class="figure reveal"><img src="static/images/teaser.webp" alt="HDH overview: offline training on success and failure rollouts, a frozen VLA samples candidates, the HDH verifier scores them, and the robot executes the selected action." loading="lazy"></div>
-    <p class="caption reveal"><b>Train</b> on rollout outcomes (left), <b>score</b> sampled candidates (center), <b>execute</b> the best one (right).</p>
+      <figure class="research-figure">
+        <button class="figure" type="button" aria-label="Enlarge the HDH overview diagram"><img src="static/images/teaser.webp" width="2400" height="786" alt="HDH overview: offline training on success and failure rollouts, a frozen VLA samples candidates, the HDH verifier scores them, and the robot executes the selected action." loading="lazy"></button>
+        <figcaption class="caption"><b>Train</b> on rollout outcomes (left), <b>score</b> sampled candidates (center), <b>execute</b> the best one (right).</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
-<!-- ================= REAL ROBOT ================= -->
-<section id="real" class="alt">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow">Real Robot</div>
-      <h2 class="h2">HDH raises real-world success from 44.7% to 67.3%.</h2>
-      <p class="lede">Franka Panda with π0.5-DROID. <b>50 trials per task and method.</b></p>
-    </div>
-
-    <div class="scoreboard reveal">
-      <div class="sb win"><div class="who"><b>Ours</b>HDH · K = 2</div><div class="n">101<small>/150</small></div><div class="bar"><i style="--w:67.3%"></i></div><div class="sub">67.3% average success</div></div>
-      <div class="sb"><div class="who"><b>Baseline</b>frozen π0.5-DROID · K = 1</div><div class="n">67<small>/150</small></div><div class="bar"><i style="--w:44.7%"></i></div><div class="sub">44.7% average success</div></div>
-      <div class="sb gain"><div class="who"><b>Largest gain</b>Plushie onto plate</div><div class="n">+30<small> pts</small></div><div class="bar"><i style="--w:94%;background:var(--sky)"></i></div><div class="sub">64% → 94%</div></div>
-    </div>
-
-    <div class="tabs reveal" role="tablist">
-      <button class="tab active" data-task="plate" role="tab">Plushie onto plate <span class="sc">94% vs 64%</span></button>
-      <button class="tab" data-task="drawer" role="tab">Cube out of drawer <span class="sc">52% vs 38%</span></button>
-      <button class="tab" data-task="closet" role="tab">Strawberry into closet <span class="sc">56% vs 32%</span></button>
-    </div>
-    <div id="realPanes" class="reveal"></div>
-    <p class="note reveal">Unedited episodes at 2×, failures included.</p>
-  </div>
-</section>
-
-<!-- ================= METHOD ================= -->
 <section id="method">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow">Method</div>
-      <h2 class="h2">Learn from outcomes, then choose among samples.</h2>
-      <p class="lede">The VLA is never updated.</p>
+  <div class="wrap section-layout">
+    <p class="section-label">Method</p>
+    <div class="section-body">
+      <div class="sec-head">
+        <h2 class="h2">Learn from outcomes, then choose among samples.</h2>
+        <p class="lede">The VLA is never updated.</p>
+      </div>
+
+      <ol class="stages">
+        <li><h3>Collect</h3><p>Roll out the frozen policy and record success or failure.</p></li>
+        <li><h3>Train</h3><p>Label every query with its episode's outcome and train a compact verifier.</p></li>
+        <li><h3>Select</h3><p>Sample two action chunks and execute 8 actions of the higher-scoring one.</p></li>
+      </ol>
+
+      <figure class="research-figure">
+        <button class="figure" type="button" aria-label="Enlarge the HDH action-selection diagram"><img src="static/images/overview.webp" width="2400" height="715" alt="HDH action selection: inputs, sampled candidates from a frozen VLA, verifier scoring, and execution of the selected prefix." loading="lazy"></button>
+        <figcaption class="caption">(a) Observe, (b) sample candidates from the frozen VLA, (c) score them, (d) execute the best.</figcaption>
+      </figure>
+
     </div>
-
-    <div class="stages">
-      <div class="card stage reveal"><div class="k">Stage 01</div><h3>Collect</h3><p>Roll out the frozen policy and record success or failure.</p></div>
-      <div class="card stage reveal"><div class="k">Stage 02</div><h3>Train</h3><p>Label every query with its episode's outcome and train a compact verifier.</p></div>
-      <div class="card stage reveal"><div class="k">Stage 03</div><h3>Select</h3><p>Sample two action chunks and execute 8 actions of the higher-scoring one.</p></div>
-    </div>
-
-    <div class="figure reveal"><img src="static/images/overview.webp" alt="HDH action selection: inputs, sampled candidates from a frozen VLA, verifier scoring, and execution of the selected prefix." loading="lazy"></div>
-    <p class="caption reveal">(a) Observe, (b) sample candidates from the frozen VLA, (c) score them, (d) execute the best.</p>
-
   </div>
 </section>
 
-<!-- ================= SIMULATION ================= -->
-<section id="simulation" class="alt">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow">Simulation</div>
-      <h2 class="h2">82.3% on LIBERO-10 at near-baseline latency.</h2>
-      <p class="lede">Same frozen π0.5 for all methods. 50 held-out states × 3 runs per task.</p>
-    </div>
+<section id="real" class="field-section">
+  <div class="wrap section-layout">
+    <p class="section-label">Real robot</p>
+    <div class="section-body">
+      <div class="sec-head">
+        <h2 class="h2">HDH raises real-world success from 44.7% to 67.3%.</h2>
+        <p class="lede">Franka Panda with π0.5-DROID. <b>50 trials per task and method.</b></p>
+      </div>
 
-    <div class="results">
-      <div class="card chart-card reveal">
-        <div class="chart-head">
-          <div><h3>Accuracy vs. latency</h3><p>Median time per query, log scale.</p></div>
-          <div class="legend"><span><i class="ours"></i>learned</span><span><i class="vlm"></i>VLM verifier</span><span><i></i>no verifier</span></div>
+      <dl class="scoreboard">
+        <div><dt>HDH · K = 2</dt><dd>101<small>/150</small><span class="result-caption">67.3% average success</span></dd></div>
+        <div><dt>Baseline · K = 1</dt><dd>67<small>/150</small><span class="result-caption">44.7% average success</span></dd></div>
+        <div><dt>Largest gain · Plushie onto plate</dt><dd>+30<small> pp</small><span class="result-caption">64% → 94%</span></dd></div>
+      </dl>
+
+      <div class="tabs" role="tablist" aria-label="Robot tasks">
+        <button class="tab active" id="tab-plate" data-task="plate" type="button" role="tab" aria-controls="pane-plate" aria-selected="true">Plushie onto plate <span class="sc">94% vs 64%</span></button>
+        <button class="tab" id="tab-drawer" data-task="drawer" type="button" role="tab" aria-controls="pane-drawer" aria-selected="false" tabindex="-1">Cube out of drawer <span class="sc">52% vs 38%</span></button>
+        <button class="tab" id="tab-closet" data-task="closet" type="button" role="tab" aria-controls="pane-closet" aria-selected="false" tabindex="-1">Strawberry into closet <span class="sc">56% vs 32%</span></button>
+      </div>
+      <div id="realPanes"></div>
+      <p class="note">Unedited episodes at 2×, failures included.</p>
+    </div>
+  </div>
+</section>
+
+<section id="simulation">
+  <div class="wrap section-layout">
+    <p class="section-label">Simulation</p>
+    <div class="section-body">
+      <div class="sec-head">
+        <h2 class="h2">82.3% on LIBERO-10 at near-baseline latency.</h2>
+        <p class="lede">Same frozen π0.5 for all methods. 50 held-out states × 3 runs per task.</p>
+      </div>
+
+      <div class="results">
+        <div class="card chart-card">
+          <div class="chart-head">
+            <div><h3>Accuracy vs. latency</h3><p>Median time per query, log scale.</p></div>
+            <div class="legend"><span><i class="ours"></i>learned</span><span><i class="vlm"></i>VLM verifier</span><span><i></i>no verifier</span></div>
+          </div>
+          <svg id="tradeoff" role="img" aria-label="Average success versus median latency per query"></svg>
         </div>
-        <svg id="tradeoff" role="img" aria-label="Average success versus median latency per query"></svg>
+        <div class="card chart-card">
+          <div class="chart-head"><div><h3>Average success</h3><p>Mean over four tasks (axis from 70%).</p></div></div>
+          <div class="bars" id="bars"></div>
+          <div class="callout"><b>History helps:</b> HDM 80.3% → HDH 82.3%.</div>
+        </div>
       </div>
-      <div class="card chart-card reveal">
-        <div class="chart-head"><div><h3>Average success</h3><p>Mean over four tasks (axis from 70%).</p></div></div>
-        <div class="bars" id="bars"></div>
-        <div class="callout"><b>History helps:</b> HDM 80.3% → HDH 82.3%.</div>
+
+      <div class="tbl-wrap" tabindex="0" role="region" aria-label="LIBERO-10 results table">
+        <table class="tbl">
+          <thead><tr><th>Method</th><th>Soup + Sauce</th><th>Bowl + Drawer</th><th>Mug + Pudding</th><th>Soup + Cheese</th><th>Average</th><th>p50 (ms)</th><th>p95 (ms)</th></tr></thead>
+          <tbody>
+            <tr><td>Baseline</td><td>73.3 <span class="pm">± 2.5</span></td><td>96.0 <span class="pm">± 0.0</span></td><td>66.0 <span class="pm">± 2.8</span></td><td>80.0 <span class="pm">± 4.3</span></td><td>78.8</td><td>681</td><td>760</td></tr>
+            <tr><td>Random</td><td>64.0 <span class="pm">± 2.8</span></td><td>95.3 <span class="pm">± 0.9</span></td><td>66.7 <span class="pm">± 6.6</span></td><td>84.0 <span class="pm">± 4.9</span></td><td>77.5</td><td>692</td><td>776</td></tr>
+            <tr><td>GPT-5<sup>†</sup></td><td>73.3</td><td>93.3</td><td>73.3</td><td>73.3</td><td>78.3</td><td>27,674</td><td>46,911</td></tr>
+            <tr><td>GPT-6</td><td>69.3 <span class="pm">± 6.6</span></td><td>96.7 <span class="pm">± 0.9</span></td><td>72.0 <span class="pm">± 7.5</span></td><td>84.7 <span class="pm">± 2.5</span></td><td>80.7</td><td>7,403</td><td>10,270</td></tr>
+            <tr><td>HDM</td><td>70.0 <span class="pm">± 3.3</span></td><td>98.7 <span class="pm">± 0.9</span></td><td>66.7 <span class="pm">± 8.4</span></td><td>86.0 <span class="pm">± 4.3</span></td><td>80.3</td><td>716</td><td>799</td></tr>
+            <tr class="ours"><td>HDH (Ours)</td><td>76.7 <span class="pm">± 2.5</span></td><td>97.3 <span class="pm">± 2.5</span></td><td>72.0 <span class="pm">± 5.9</span></td><td>83.3 <span class="pm">± 5.0</span></td><td>82.3</td><td>718</td><td>796</td></tr>
+          </tbody>
+        </table>
       </div>
-    </div>
+      <p class="note">Success (%), mean ± std over three runs. <sup>†</sup>15 states, one run.</p>
 
-    <div class="tbl-wrap reveal">
-      <table class="tbl">
-        <thead><tr><th>Method</th><th>Soup + Sauce</th><th>Bowl + Drawer</th><th>Mug + Pudding</th><th>Soup + Cheese</th><th>Average</th><th>p50 (ms)</th><th>p95 (ms)</th></tr></thead>
-        <tbody>
-          <tr><td>Baseline</td><td>73.3 <span class="pm">± 2.5</span></td><td>96.0 <span class="pm">± 0.0</span></td><td>66.0 <span class="pm">± 2.8</span></td><td>80.0 <span class="pm">± 4.3</span></td><td>78.8</td><td>681</td><td>760</td></tr>
-          <tr><td>Random</td><td>64.0 <span class="pm">± 2.8</span></td><td>95.3 <span class="pm">± 0.9</span></td><td>66.7 <span class="pm">± 6.6</span></td><td>84.0 <span class="pm">± 4.9</span></td><td>77.5</td><td>692</td><td>776</td></tr>
-          <tr><td>GPT-5<sup>†</sup></td><td>73.3</td><td>93.3</td><td>73.3</td><td>73.3</td><td>78.3</td><td>27,674</td><td>46,911</td></tr>
-          <tr><td>GPT-6</td><td>69.3 <span class="pm">± 6.6</span></td><td>96.7 <span class="pm">± 0.9</span></td><td>72.0 <span class="pm">± 7.5</span></td><td>84.7 <span class="pm">± 2.5</span></td><td>80.7</td><td>7,403</td><td>10,270</td></tr>
-          <tr><td>HDM</td><td>70.0 <span class="pm">± 3.3</span></td><td>98.7 <span class="pm">± 0.9</span></td><td>66.7 <span class="pm">± 8.4</span></td><td>86.0 <span class="pm">± 4.3</span></td><td>80.3</td><td>716</td><td>799</td></tr>
-          <tr class="ours"><td>HDH (Ours)</td><td>76.7 <span class="pm">± 2.5</span></td><td>97.3 <span class="pm">± 2.5</span></td><td>72.0 <span class="pm">± 5.9</span></td><td>83.3 <span class="pm">± 5.0</span></td><td>82.3</td><td>718</td><td>796</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note reveal">Success (%), mean ± std over three runs. <sup>†</sup>15 states, one run.</p>
-
-    <div class="sgrid">
-      <figure class="stile reveal"><video data-src="static/videos/sim/libero_10_0.mp4" muted loop playsinline preload="none"></video><figcaption><div class="sname">Soup + Sauce into Basket</div><div class="ssub">HDH <b>76.7%</b> · baseline 73.3%</div></figcaption></figure>
-      <figure class="stile reveal"><video data-src="static/videos/sim/libero_10_3.mp4" muted loop playsinline preload="none"></video><figcaption><div class="sname">Bowl into Drawer + Close</div><div class="ssub">HDH <b>97.3%</b> · baseline 96.0%</div></figcaption></figure>
-      <figure class="stile reveal"><video data-src="static/videos/sim/libero_10_6.mp4" muted loop playsinline preload="none"></video><figcaption><div class="sname">Mug on Plate + Pudding to Right</div><div class="ssub">HDH <b>72.0%</b> · baseline 66.0%</div></figcaption></figure>
-      <figure class="stile reveal"><video data-src="static/videos/sim/libero_10_7.mp4" muted loop playsinline preload="none"></video><figcaption><div class="sname">Soup + Cheese into Basket</div><div class="ssub">HDH <b>83.3%</b> · baseline 80.0%</div></figcaption></figure>
+      <div class="sgrid">
+        <figure class="stile"><video data-src="static/videos/sim/libero_10_0.mp4" poster="static/videos/sim/libero_10_0.jpg" aria-label="Soup + Sauce into Basket" controls muted loop playsinline preload="none"></video><figcaption><div class="sname">Soup + Sauce into Basket</div><div class="ssub">HDH <b>76.7%</b> · baseline 73.3%</div></figcaption></figure>
+        <figure class="stile"><video data-src="static/videos/sim/libero_10_3.mp4" poster="static/videos/sim/libero_10_3.jpg" aria-label="Bowl into Drawer + Close" controls muted loop playsinline preload="none"></video><figcaption><div class="sname">Bowl into Drawer + Close</div><div class="ssub">HDH <b>97.3%</b> · baseline 96.0%</div></figcaption></figure>
+        <figure class="stile"><video data-src="static/videos/sim/libero_10_6.mp4" poster="static/videos/sim/libero_10_6.jpg" aria-label="Mug on Plate + Pudding to Right" controls muted loop playsinline preload="none"></video><figcaption><div class="sname">Mug on Plate + Pudding to Right</div><div class="ssub">HDH <b>72.0%</b> · baseline 66.0%</div></figcaption></figure>
+        <figure class="stile"><video data-src="static/videos/sim/libero_10_7.mp4" poster="static/videos/sim/libero_10_7.jpg" aria-label="Soup + Cheese into Basket" controls muted loop playsinline preload="none"></video><figcaption><div class="sname">Soup + Cheese into Basket</div><div class="ssub">HDH <b>83.3%</b> · baseline 80.0%</div></figcaption></figure>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ================= BIBTEX ================= -->
 <section id="bibtex">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow">Citation</div>
-      <h2 class="h2">BibTeX</h2>
-    </div>
-    <div class="bib reveal">
-      <button class="copy" id="copyBib">COPY</button>
-<pre id="bibText">@article{hsieh2026hdh,
+  <div class="wrap section-layout">
+    <p class="section-label">Citation</p>
+    <div class="section-body">
+      <div class="sec-head">
+        <h2 class="h2">BibTeX</h2>
+      </div>
+      <div class="bib">
+        <button class="copy" id="copyBib" type="button" aria-live="polite">Copy BibTeX</button>
+        <pre id="bibText">@article{hsieh2026hdh,
   title   = {Learning Low-Latency Action Verification for Frozen Vision-Language-Action Models},
   author  = {Hsieh, Wen-Han and Zheng, Ken Jiankun and Chen, Chia-Chien and Chan, David M. and Darrell, Trevor},
   journal = {arXiv preprint arXiv:2611.14834},
   year    = {2026}
 }</pre>
+      </div>
+      <p class="ack">Built on <a href="https://github.com/Physical-Intelligence/openpi" target="_blank" rel="noopener">openpi</a>, <a href="https://droid-dataset.github.io/" target="_blank" rel="noopener">DROID</a> and <a href="https://libero-project.github.io/" target="_blank" rel="noopener">LIBERO</a>. The original project-page layout drew on the <a href="https://rpg-robot.github.io" target="_blank" rel="noopener">RPG project</a>.</p>
     </div>
-    <p class="ack reveal">Built on <a href="https://github.com/Physical-Intelligence/openpi" target="_blank" rel="noopener">openpi</a>, <a href="https://droid-dataset.github.io/" target="_blank" rel="noopener">DROID</a> and <a href="https://libero-project.github.io/" target="_blank" rel="noopener">LIBERO</a>. Page design follows <a href="https://rpg-robot.github.io" target="_blank" rel="noopener">rpg-robot.github.io</a>.</p>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="wrap">
@@ -251,6 +249,10 @@
   </div>
 </footer>
 
-<script src="static/js/main.js?v=5"></script>
+<dialog class="lightbox" id="figureViewer" aria-label="Research figure">
+  <button type="button" class="close-figure">Close ×</button>
+  <img src="static/images/teaser.webp" alt="" loading="lazy">
+</dialog>
+<script src="static/js/main.js?v=6" defer></script>
 </body>
 </html>
